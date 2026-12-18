@@ -17,6 +17,14 @@ const ENTRY = "index.html";
 const BUDGET_BYTES = 348000; // teto ratchet: medido 316.411 bytes no nascimento 18/12/2026 + margem de ~10% registrada em docs/MATRIZ-TESTES.md
 const BUDGET_MS = 20000;
 const MAX_DIFF_RATIO = 0.02;
+// Demo web pública também em tablet/celular: overflow + axe + console
+// (sem baseline visual — o app desktop tem mínima de 900px, mas a demo
+// no Pages é aberta em qualquer tela; auditoria especializada 18/12/2026
+// achou overflow de 84px em 768px e 40px em 390px fora deste gate).
+const VIEWPORTS_DEMO = [
+  { nome: "tablet-demo", width: 768, height: 1024 },
+  { nome: "mobile-demo", width: 390, height: 844 },
+];
 const VIEWPORTS = [
   { nome: "desktop", width: 1440, height: 900, baseline: "tests/visual/baseline-desktop.png" },
   { nome: "media", width: 1024, height: 768, baseline: "tests/visual/baseline-media.png" },
@@ -164,8 +172,30 @@ try {
     }
     await page.close();
   }
+  for (const viewport of VIEWPORTS_DEMO) {
+    const page = await browser.newPage({
+      bypassCSP: true,
+      viewport: { width: viewport.width, height: viewport.height },
+      reducedMotion: "reduce",
+    });
+    const mensagens = [];
+    page.on("console", (msg) => mensagens.push(`console.${msg.type()}: ${msg.text()}`));
+    page.on("pageerror", (erro) => mensagens.push(`pageerror: ${erro.message}`));
+    await page.clock.install({ time: new Date("2026-12-18T12:00:00-03:00") });
+    await page.goto(base, { waitUntil: "networkidle", timeout: 30000 });
+    await page.waitForTimeout(800);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (overflow > 0) throw new Error(`overflow horizontal de ${overflow}px em ${viewport.nome} (${viewport.width}×${viewport.height})`);
+    if (mensagens.length) throw new Error(`console não silencioso em ${viewport.nome}: ${mensagens.join("; ")}`);
+    await page.addScriptTag({ path: axePath });
+    const axe = await page.evaluate(async () => await window.axe.run(document, { resultTypes: ["violations"] }));
+    const blocking = axe.violations.filter((v) => ["critical", "serious"].includes(v.impact));
+    console.log(`[${viewport.nome}] overflow 0, console 0, axe: ${axe.violations.length} violações (${blocking.length} bloqueantes)`);
+    if (blocking.length) throw new Error(`axe: ${blocking.length} violações critical/serious em ${viewport.nome}`);
+    await page.close();
+  }
   if (falhasVisuais.length) throw new Error(`regressão visual acima do teto — ${falhasVisuais.join("; ")}`);
-  console.log("elevacao-ui: OK (3 viewports)");
+  console.log("elevacao-ui: OK (3 viewports do app + tablet/mobile da demo)");
 } finally {
   if (browser) await browser.close();
   server.close();

@@ -129,12 +129,29 @@ td input { min-height: 38px; padding: 5px 8px; text-align: right; font-family: v
 .rodape { margin-top: var(--esp-4); color: var(--tinta-suave); font-size: 0.92rem; }
 .relatorio { white-space: pre-wrap; font-family: var(--fonte-numero); font-size: 0.88rem; background: #fffdf8; border: 1.5px dashed var(--fio); border-radius: var(--raio); padding: var(--esp-3); }
 @media (max-width: 1180px) { .grade { grid-template-columns: 1fr 1fr; } }
+/* Abaixo da mínima do app desktop (900px) só a demo web aparece:
+   encolher barras/valores sem tocar nas baselines do app. */
+@media (max-width: 860px) {
+  /* Itens de grade encolhem abaixo do min-content: sem isto a demo web
+     estourava na horizontal em 768px (84px) e 390px (40px). */
+  .grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .grade > *, .dupla > *, .kpis > *, .barra-linha > * { min-width: 0; }
+  input, select, textarea { min-width: 0; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+  .barra-linha { grid-template-columns: 118px minmax(0, 1fr) 112px; }
+  .barra-linha .valor, .kpi .valor, td.numero, th.numero { overflow-wrap: anywhere; }
+  table { table-layout: fixed; font-size: 0.88rem; }
+  th, td { overflow-wrap: anywhere; padding: 7px 4px; }
+  td input { padding: 5px 4px; font-size: 0.88rem; }
+}
 @media (max-width: 760px) {
-  .grade { grid-template-columns: 1fr; }
+  .grade { grid-template-columns: minmax(0, 1fr); }
+  th, td { padding: 7px 4px; }
+  td.numero, th.numero { white-space: normal; }
   .pagina { padding: var(--esp-3); }
   .cabecalho { padding: var(--esp-3); }
   .cabecalho h1 { font-size: 1.8rem; }
-  .barra-linha { grid-template-columns: 104px 1fr 104px; }
+  .barra-linha { grid-template-columns: 96px minmax(0, 1fr) 104px; }
   .dupla { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
