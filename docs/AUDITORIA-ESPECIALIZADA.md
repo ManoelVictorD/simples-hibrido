@@ -68,3 +68,17 @@ desta passada. Vereditos: AUD-01 PASSA, AUD-02 PASSA após correção
 AUD-05 PASSA, AUD-06 PASSA, AUD-07 PASSA no contrato com o gap
 nomeado, AUD-08 PASSA, AUD-09 PASSA (a refutação achou e a correção
 fechou).
+
+## Vereditos canônicos da passada cética 18/12/2026 (registro final)
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 | PASSA | evidência: folha de contato desktop+mobile olhada, livro-caixa uva/laranja sem gêmeo, captura nos 3 viewports |
+| AUD-02 | PASSA | evidência: screenshot desktop/tablet/mobile olhado com rubrica, overflow corrigido e re-verificado ao vivo 768/768 e 390/390 |
+| AUD-03 | PASSA | evidência: percurso de usuário exercido nos 3 viewports, estados e foco conferidos na captura |
+| AUD-04 | PASSA | evidência: relatório axe 0 violações nos 3 viewports, contraste e budget conferidos |
+| AUD-05 | PASSA | evidência: console zero provado, testes de estados e dados extremos verdes |
+| AUD-06 | PASSA | evidência: testes adversários da superfície Electron, validação no main e CSP conferidos |
+| AUD-07 | PASSA | evidência: contrato renderer-main testado, gap do teste IPC real nomeado com prazo no repo |
+| AUD-08 | PASSA | evidência: cadeia referência decisão evidência registrada nesta auditoria |
+| AUD-09 | PASSA | evidência: refutação independente registrada, correção re-verificada ao vivo e CI verde |
