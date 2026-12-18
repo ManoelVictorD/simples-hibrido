@@ -15,7 +15,7 @@ import { extname, join, normalize } from "node:path";
 const ROOT = "dist";
 const ENTRY = "index.html";
 const BUDGET_BYTES = 348000; // teto ratchet: medido 316.411 bytes no nascimento 18/12/2026 + margem de ~10% registrada em docs/MATRIZ-TESTES.md
-const BUDGET_MS = 20000;
+const BUDGET_MS = 8000; // ratchet ESP-15: teto apertado de 20000 (frouxo) para 8000
 const MAX_DIFF_RATIO = 0.02;
 // Demo web pública também em tablet/celular: overflow + axe + console
 // (sem baseline visual — o app desktop tem mínima de 900px, mas a demo

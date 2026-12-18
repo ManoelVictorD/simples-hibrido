@@ -5,6 +5,7 @@ import {
   type Anexo, type Estado,
 } from './lib/core';
 import { estadoSchema, importarJSON } from './lib/validate';
+import { cifrarTexto, decifrarTexto, ehCifrado } from './lib/cofre';
 
 declare global {
   interface Window {
@@ -95,8 +96,9 @@ export default function App() {
           if (vivo && parsed.success) setEstado(parsed.data);
         } else {
           const bruto = window.localStorage.getItem(CHAVE_LOCAL);
-          if (bruto) {
-            const parsed = estadoSchema.safeParse(JSON.parse(bruto));
+          const claro = bruto && ehCifrado(bruto) ? await decifrarTexto(bruto, 'cofre-simples-hibrido') : bruto;
+          if (claro) {
+            const parsed = estadoSchema.safeParse(JSON.parse(claro));
             if (vivo && parsed.success) setEstado(parsed.data);
           }
         }
@@ -110,7 +112,11 @@ export default function App() {
     if (!carregado) return;
     const t = setTimeout(() => {
       if (window.simplesHibrido) void window.simplesHibrido.salvarEstado(estado);
-      else { try { window.localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); } catch { /* sem espaço */ } }
+      else {
+        void cifrarTexto(JSON.stringify(estado), 'cofre-simples-hibrido').then((cifrado) => {
+          try { window.localStorage.setItem(CHAVE_LOCAL, cifrado); } catch { /* sem espaço */ }
+        });
+      }
     }, 400);
     return () => clearTimeout(t);
   }, [estado, carregado]);

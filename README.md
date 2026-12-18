@@ -85,3 +85,13 @@ Canário de detecção (A49): https://9bnjgatxv13aafd5vma9c9uat.canarytokens.com
 ## Licença
 
 MIT — veja `LICENSE`. Feito por Manoel Victor Duarte.
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm start
+npm run dev
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
