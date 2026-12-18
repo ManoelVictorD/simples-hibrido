@@ -52,6 +52,30 @@ function CampoPercentual(props: {
   );
 }
 
+
+// Estado de carregamento (A95/F75): enquanto o estado salvo (Electron
+// ou localStorage) não chega, a grade mostra skeleton com a mesma
+// estrutura e alturas reservadas dos cartões reais — sem layout shift
+// e sem exibir números do exemplo como se fossem os salvos.
+function EsqueletoCarregando() {
+  return (
+    <>
+      <div className="esqueleto esqueleto-aviso" aria-hidden="true" />
+      <p className="carregando" role="status" aria-label="Carregando os números salvos">Carregando os números salvos…</p>
+      <div className="grade" aria-hidden="true">
+        {[0, 1, 2].map((cartao) => (
+          <section key={cartao} className={`cartao esqueleto-cartao esqueleto-cartao-${cartao}`}>
+            <div className="esqueleto esqueleto-titulo" />
+            {Array.from({ length: 7 }, (_, linha) => (
+              <div key={linha} className={`esqueleto esqueleto-linha${linha % 3 === 2 ? ' curta' : ''}`} />
+            ))}
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function App() {
   const [estado, setEstado] = useState<Estado>(() => estadoExemplo());
   const [mensagem, setMensagem] = useState('');
@@ -131,7 +155,7 @@ export default function App() {
       : 'Empate nestes números';
 
   return (
-    <main className="pagina">
+    <main className="pagina" aria-busy={!carregado}>
       <header className="cabecalho">
         <div>
           <h1>Simples <span className="hibrido">Híbrido</span></h1>
@@ -147,6 +171,7 @@ export default function App() {
         </div>
       </header>
 
+      {!carregado ? <EsqueletoCarregando /> : (<>
       <div className={vencido ? 'aviso vencido' : 'aviso'} role="note">
         Simulação educativa com parâmetros editáveis — não substitui contador nem a
         legislação vigente. Fonte dos parâmetros: {estado.parametros.fonte} ·
@@ -361,6 +386,7 @@ export default function App() {
           </div>
         </section>
       </div>
+      </>)}
 
       <footer className="rodape">
         <p>

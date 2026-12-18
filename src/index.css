@@ -144,3 +144,23 @@ td input { min-height: 38px; padding: 5px 8px; text-align: right; font-family: v
   .grade { grid-template-columns: 1fr; }
   .cartao { box-shadow: none; break-inside: avoid; }
 }
+
+/* Estado carregando (A95/F75): skeleton nas mesmas caixas da grade,
+   alturas reservadas para não deslocar o layout quando o conteúdo
+   real entra; animação desligada em prefers-reduced-motion (acima). */
+.carregando { color: var(--tinta-suave); font-weight: 600; margin: 0 0 var(--esp-3); }
+.esqueleto {
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--papel-2) 40%, var(--pauta) 50%, var(--papel-2) 60%);
+  background-size: 200% 100%;
+  animation: esqueleto-brilho 1.4s ease-in-out infinite;
+}
+@keyframes esqueleto-brilho { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+.esqueleto-aviso { height: 52px; margin: var(--esp-3) 0; border-radius: 0 var(--raio) var(--raio) 0; }
+.esqueleto-cartao { display: grid; align-content: start; gap: var(--esp-3); }
+.esqueleto-cartao-0 { min-height: 720px; }
+.esqueleto-cartao-1 { min-height: 880px; }
+.esqueleto-cartao-2 { min-height: 800px; }
+.esqueleto-titulo { height: 30px; width: 62%; }
+.esqueleto-linha { height: 44px; }
+.esqueleto-linha.curta { width: 58%; }

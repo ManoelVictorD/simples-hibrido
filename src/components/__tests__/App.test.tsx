@@ -135,3 +135,34 @@ describe('App — exportação e campos', () => {
     expect(cbs.value).toBe('8,80');
   });
 });
+
+describe('App — estado carregando (A95/F75)', () => {
+  beforeEach(() => { window.localStorage.clear(); });
+
+  it('mostra skeleton com aria-busy enquanto o estado salvo não chega, sem números do exemplo', async () => {
+    const { estadoExemplo } = await import('../../lib/core');
+    let resolver: (valor: unknown) => void = () => undefined;
+    const pendente = new Promise<unknown>((resolve) => { resolver = resolve; });
+    window.simplesHibrido = {
+      carregarEstado: () => pendente,
+      salvarEstado: async () => true,
+      infoApp: async () => ({ version: 'teste', platform: 'teste' }),
+    };
+    try {
+      const { container } = render(<App />);
+      // carregando: status anunciado, skeleton presente, grade real ausente
+      expect(screen.getByRole('status', { name: /Carregando os números salvos/ })).toBeTruthy();
+      expect(container.querySelectorAll('.esqueleto-cartao')).toHaveLength(3);
+      expect(container.querySelector('main')?.getAttribute('aria-busy')).toBe('true');
+      expect(screen.queryByText(/Veredito da simulação/)).toBeNull();
+      // chega o estado salvo: skeleton sai, conteúdo real entra
+      resolver({ ...estadoExemplo(), empresa: 'Salva Ltda' });
+      expect(await screen.findByDisplayValue('Salva Ltda')).toBeTruthy();
+      expect(screen.queryByText(/Carregando os números salvos/)).toBeNull();
+      expect(container.querySelectorAll('.esqueleto-cartao')).toHaveLength(0);
+      expect(container.querySelector('main')?.getAttribute('aria-busy')).toBe('false');
+    } finally {
+      delete window.simplesHibrido;
+    }
+  });
+});
