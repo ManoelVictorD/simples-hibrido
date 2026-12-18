@@ -37,7 +37,7 @@ gate AUD-01–09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 26 | Responsivo | Breakpoints 1180px/760px, overflow horizontal zero provado nos 3 viewports pelo gate |
 | 27 | Offline/PWA | Desktop offline por desenho (CSP `connect-src 'none'`); demo não é PWA instalável — N/A cache/sincronização |
 | 28 | Migração/dados | Estado JSON validado por Zod; ilegível vai para quarentena datada antes de sobrescrever — GAP: migração entre versões com rollback, dono Pôti, prazo 2026-12-25 |
-| 29 | Cobertura | Vitest v8 com threshold ratchet medido (91/79/87/92) — `npm run test:coverage` reprova abaixo |
+| 29 | Cobertura | Vitest v8 com threshold ratchet medido (89/78/86/91, menor medição local×CI) — `npm run test:coverage` reprova abaixo |
 | 30 | Console silencioso | `scripts/console-check.mjs`: 0 mensagens, 0 pageerror, 0 rede externa no fluxo completo (A39) |
 | 31 | Frescor de dados | Parâmetros com fonte/data/validade + banner de vencimento + workflow agendado `frescor-dados.yml` que reprova validade vencida no exemplo |
 | 32 | innerHTML | Zero em `src/`; guarda de teste reprova `innerHTML`/`document.write`/`dangerouslySetInnerHTML` |

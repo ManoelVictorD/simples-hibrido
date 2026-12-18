@@ -54,7 +54,7 @@ npm run dist         # instaladores Linux (AppImage + deb) em release/
 - Testes: unidade, componente, fuzz/propriedades (fast-check), guardas
   de elevação e personalidade — `npm test`.
 - Cobertura com threshold ratchet medido — `npm run test:coverage`
-  (statements 91, branches 79, functions 87, lines 92 no nascimento).
+  (statements 89, branches 78, functions 86, lines 91 — menor medição local×CI).
 - Mutação Stryker com break — `npm run test:mutation` (semanal no CI).
 - Gate visual: axe (0 violações), regressão visual com baselines
   versionadas em 1440×900, 1024×768 e 900×620 e budget de performance

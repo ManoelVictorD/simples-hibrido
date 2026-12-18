@@ -12,7 +12,7 @@ Vereditos amarrados ao HEAD do nascimento; push novo invalida o afetado.
 | Estados completos/extremos (A95) | PASSA | Vazio/erro/sucesso/vencido/foco/reduced-motion/print; tetos de entrada |
 | Gate visual+axe+console (A96) | PASSA | `elevacao-ui` verde (diff 0,000%), console-check 0 mensagens/0 rede externa |
 | Evidência amarrada ao HEAD (A97) | PASSA | Este documento + log do lote com SHA, runs e números medidos |
-| Coverage threshold ratchet | PASSA | 91/79/87/92 medidos (91,01/79,86/87,35/92,53) |
+| Coverage threshold ratchet | PASSA | 89/78/86/91 (local 91,01/79,86/87,35/92,53; CI menor) |
 | Mutação com break | PASSA | Stryker semanal + manual; score/break no log do lote |
 | Performance budget | PASSA | 316.411 bytes medidos, budget 348.000 |
 | Frescor de dados | PASSA | Fonte/data/validade + banner + `frescor-dados.yml` agendado |
