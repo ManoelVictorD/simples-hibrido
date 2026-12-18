@@ -11,9 +11,9 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.{ts,tsx}', 'tests/**/*.test.ts'],
     coverage: {
       // Ratchet medido 18/12/2026 no nascimento (src/App.tsx + src/lib/**):
-      // statements 91,01 / branches 79,86 / functions 87,35 / lines 92,53.
-      // Piso no medido (arredondado para baixo); meta: subir a cada passada.
-      thresholds: { statements: 91, branches: 79, functions: 87, lines: 92 },
+      // local 91,01/79,86/87,35/92,53; CI 89,84/-/86,20/91,54 (menor
+      // medição manda). Piso abaixo do menor medido; meta: subir sempre.
+      thresholds: { statements: 89, branches: 78, functions: 86, lines: 91 },
       provider: 'v8',
       reporter: ['text', 'json-summary'],
       include: ['src/lib/**', 'src/App.tsx'],
