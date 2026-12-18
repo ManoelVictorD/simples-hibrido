@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "mutate": [
+    "src/lib/core.ts",
+    "src/lib/validate.ts",
+    "src/App.tsx"
+  ],
+  "testRunner": "vitest",
+  "reporters": [
+    "clear-text",
+    "progress"
+  ],
+  "thresholds": {
+    "high": 90,
+    "low": 65,
+    "break": 60
+  },
+  "timeoutMS": 30000,
+  "ignoreStatic": true,
+  "concurrency": 4,
+  "vitest": {
+    "configFile": "vitest.stryker.config.ts"
+  },
+  "mutator": {
+    "excludedMutations": [
+      "StringLiteral"
+    ]
+  }
+}

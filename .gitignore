@@ -1,0 +1,25 @@
+# Dependências e build
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+*.tsbuildinfo
+
+# Dados locais da empresa — NUNCA entram no repo (faturamento e carteira
+# vivem só na máquina da empresa; é dado pessoal e financeiro).
+simples-hibrido-estado.json
+simples-hibrido-data/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Elevação onda 8 (artefatos gerados)
+.stryker-tmp/

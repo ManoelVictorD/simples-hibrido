@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#3a123d"/>
+  <rect x="8" y="8" width="48" height="48" rx="4" fill="#fbf5ea"/>
+  <path d="M14 20h36M14 30h36M14 40h36M14 50h36" stroke="#e3d3b8" stroke-width="3"/>
+  <path d="M32 8v48" stroke="#c2511f" stroke-width="3"/>
+  <text x="21" y="27" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#3a123d" text-anchor="middle">DAS</text>
+  <text x="44" y="27" font-family="Georgia, serif" font-size="11" font-weight="bold" font-style="italic" fill="#c2511f" text-anchor="middle">Híb.</text>
+</svg>
