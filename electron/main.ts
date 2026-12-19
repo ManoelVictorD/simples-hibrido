@@ -69,6 +69,17 @@ function criarJanela(): void {
   void janela.loadFile(join(__dirname, '..', '..', 'dist', 'index.html'));
 }
 
+// Instância única (ESP-08): duas instâncias disputando o mesmo JSON de
+// estado causariam perda de atualização; a segunda só foca a janela.
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    const janela = BrowserWindow.getAllWindows()[0];
+    if (janela) { if (janela.isMinimized()) janela.restore(); janela.focus(); }
+  });
+}
+
 app.whenReady().then(() => {
   session.defaultSession.webRequest.onHeadersReceived((detalhes, callback) => {
     callback({
