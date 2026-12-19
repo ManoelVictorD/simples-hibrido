@@ -161,7 +161,7 @@ export default function App() {
       : 'Empate nestes números';
 
   return (
-    <main className="pagina" aria-busy={!carregado}>
+    <main id="conteudo" tabIndex={-1} className="pagina" aria-busy={!carregado}>
       <header className="cabecalho">
         <div>
           <h1>Simples <span className="hibrido">Híbrido</span></h1>
