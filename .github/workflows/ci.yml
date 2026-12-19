@@ -200,6 +200,10 @@ jobs:
 
   codeql:
     name: CodeQL (security-extended)
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -215,12 +219,12 @@ jobs:
       - name: Inicializar CodeQL (security-extended)
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
-          languages: javascript-typescript
+          languages: ${{ matrix.language }}
           queries: security-extended
       - name: Analisar com CodeQL
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
-          category: "/language:javascript-typescript"
+          category: "/language:${{ matrix.language }}"
 
   dependency-review:
     name: Dependency review (PRs)
