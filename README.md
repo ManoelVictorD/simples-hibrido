@@ -38,6 +38,10 @@ da máquina) que faz essa comparação com os seus números:
 (o produto é o desktop; a demo roda o mesmo código no navegador, sem
 enviar dado algum — CSP `connect-src 'none'`).
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-desktop.png)
+
 ## Como rodar
 
 Requer Node.js ≥ 24.24.0.
