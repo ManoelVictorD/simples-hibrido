@@ -17,7 +17,7 @@ function paraB64(buf: ArrayBuffer | Uint8Array) {
   }
   return btoa(s);
 }
-function deB64(s: string): Uint8Array {
+function deB64(s: string): Uint8Array<ArrayBuffer> {
   const bin = atob(s);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
