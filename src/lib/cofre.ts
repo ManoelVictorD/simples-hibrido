@@ -44,33 +44,46 @@ export async function decifrarComChave(chave: CryptoKey, bruto: string): Promise
   return dec.decode(claro);
 }
 
-function chaveDoAparelho(dbNome: string): Promise<CryptoKey> {
+function abrirBanco(dbNome: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    if (typeof indexedDB === 'undefined' || !crypto?.subtle) {
-      reject(new Error('WebCrypto/IndexedDB indisponível'));
-      return;
-    }
     const req = indexedDB.open(dbNome, 1);
     req.onupgradeneeded = () => req.result.createObjectStore('chaves');
     req.onerror = () => reject(req.error ?? new Error('IndexedDB falhou'));
-    req.onsuccess = () => {
-      const db = req.result;
-      const tx = db.transaction('chaves', 'readwrite');
-      const store = tx.objectStore('chaves');
-      const get = store.get('principal');
-      get.onsuccess = async () => {
-        if (get.result) { resolve(get.result); return; }
-        try {
-          const chave = await crypto.subtle.generateKey(
-            { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-          store.put(chave as unknown as IDBValidKey, 'principal');
-          tx.oncomplete = () => resolve(chave);
-          tx.onerror = () => reject(tx.error ?? new Error('IndexedDB falhou'));
-        } catch (e) { reject(e); }
-      };
-      get.onerror = () => reject(get.error ?? new Error('IndexedDB falhou'));
-    };
+    req.onsuccess = () => resolve(req.result);
   });
+}
+
+function lerChave(db: IDBDatabase): Promise<CryptoKey | null> {
+  return new Promise((resolve, reject) => {
+    const get = db.transaction('chaves', 'readonly').objectStore('chaves').get('principal');
+    get.onsuccess = () => resolve((get.result as CryptoKey | undefined) ?? null);
+    get.onerror = () => reject(get.error ?? new Error('IndexedDB falhou'));
+  });
+}
+
+function guardarChave(db: IDBDatabase, chave: CryptoKey): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('chaves', 'readwrite');
+    tx.objectStore('chaves').put(chave as unknown as IDBValidKey, 'principal');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error ?? new Error('IndexedDB falhou'));
+  });
+}
+
+async function chaveDoAparelho(dbNome: string): Promise<CryptoKey> {
+  if (typeof indexedDB === 'undefined' || !crypto?.subtle) {
+    throw new Error('WebCrypto/IndexedDB indisponível');
+  }
+  const db = await abrirBanco(dbNome);
+  const existente = await lerChave(db);
+  if (existente) return existente;
+  // Gerar a chave fora de transacao aberta: aguardar o WebCrypto dentro
+  // do onsuccess deixava a transacao inativa e o put reprovava de forma
+  // intermitente, degradando para texto em claro (CI 19/12/2026).
+  const chave = await crypto.subtle.generateKey(
+    { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  await guardarChave(db, chave);
+  return chave;
 }
 
 export async function cifrarTexto(texto: string, dbNome: string): Promise<string> {
