@@ -3,11 +3,17 @@
 // na pasta de dados do usuário, escrita atômica 0600, validado com Zod
 // no main (D2: nunca se confia no renderer). Nenhuma requisição de rede:
 // faturamento e carteira de clientes não saem da máquina.
-import { app, BrowserWindow, ipcMain, session, shell } from 'electron';
+import { app, BrowserWindow, crashReporter, ipcMain, session, shell } from 'electron';
 import { closeSync, constants, copyFileSync, fstatSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { estadoSchema } from '../src/lib/validate';
+
+// Relatório de falha local (A128, ESP-08): o minidump fica no disco do
+// usuário, na pasta de dados do app. uploadToServer false significa
+// nenhum envio, nunca; envio futuro só com opt-in explícito do usuário,
+// que não existe hoje. Nada sai da máquina.
+crashReporter.start({ submitURL: '', uploadToServer: false, compress: true });
 
 const LIMITE_ESTADO_BYTES = 64 * 1024 * 1024;
 
