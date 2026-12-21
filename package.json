@@ -24,7 +24,7 @@
     ],
     "linux": {
       "category": "Office",
-      "description": "Simulação local DAS × regime regular de IBS/CBS (Simples Híbrido) com faturamento e carteira B2B/B2C, ponto de virada e checklist do cancelamento — 100% local e grátis.",
+      "description": "Simula\u00e7\u00e3o local DAS \u00d7 regime regular de IBS/CBS (Simples H\u00edbrido) com faturamento e carteira B2B/B2C, ponto de virada e checklist do cancelamento \u2014 100% local e gr\u00e1tis.",
       "icon": "build/icon.png",
       "syncDesktopName": true,
       "target": [
@@ -32,7 +32,7 @@
         "deb"
       ]
     },
-    "productName": "Simples Híbrido",
+    "productName": "Simples H\u00edbrido",
     "publish": {
       "provider": "github",
       "owner": "ManoelVictorD",
@@ -82,8 +82,8 @@
     "react-dom": "19.2.1",
     "zod": "4.6.7"
   },
-  "description": "Decisão Simples × Híbrido (IBS/CBS fora do DAS) com os números da empresa: DAS × regime regular no 1º semestre de 2027 por carteira B2B/B2C, ponto de virada, crédito do cliente B2B, cenários e checklist do cancelamento até 20/12/2026 — 100% local, grátis, em pt-BR.",
-  "desktopName": "Simples Híbrido",
+  "description": "Decis\u00e3o Simples \u00d7 H\u00edbrido (IBS/CBS fora do DAS) com os n\u00fameros da empresa: DAS \u00d7 regime regular no 1\u00ba semestre de 2027 por carteira B2B/B2C, ponto de virada, cr\u00e9dito do cliente B2B, cen\u00e1rios e checklist do cancelamento at\u00e9 20/12/2026 \u2014 100% local, gr\u00e1tis, em pt-BR.",
+  "desktopName": "Simples H\u00edbrido",
   "devDependencies": {
     "@eslint/js": "9.39.2",
     "@stryker-mutator/core": "10.1.1",
@@ -123,7 +123,9 @@
     "minimatch": "^11.0.8",
     "qs": "^6.16.1",
     "tar": "^8.1.7",
-    "tinypool": "2.2.0"
+    "tinypool": "2.2.0",
+    "plist": "^5.2.2",
+    "semver": "^7.8.6"
   },
   "private": true,
   "scripts": {
