@@ -2,8 +2,19 @@
   "author": "Manoel Victor Duarte <victorduarterabelo@gmail.com>",
   "build": {
     "appId": "com.manoelvictor.simpleshibrido",
+    "appImage": {
+      "artifactName": "${name}-${version}-${arch}.${ext}"
+    },
     "directories": {
       "output": "release"
+    },
+    "electronFuses": {
+      "enableCookieEncryption": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "enableNodeCliInspectArguments": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "onlyLoadAppFromAsar": true,
+      "runAsNode": false
     },
     "files": [
       "dist/**/*",
@@ -21,9 +32,14 @@
       ]
     },
     "productName": "Simples Híbrido",
-    "publish": null
+    "publish": {
+      "owner": "ManoelVictorD",
+      "provider": "github",
+      "repo": "simples-hibrido"
+    }
   },
   "dependencies": {
+    "electron-updater": "6.8.11",
     "react": "19.2.1",
     "react-dom": "19.2.1",
     "zod": "4.6.7"
@@ -79,17 +95,17 @@
     "console-check": "node scripts/console-check.mjs",
     "dev": "vite",
     "dev:electron": "npm run build:electron && electron .",
-    "dist": "npm run build && electron-builder --linux AppImage deb",
+    "dist": "npm run build && electron-builder --linux AppImage deb --publish never",
+    "format-check": "node scripts/format-check.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "start": "electron .",
+    "teclado-check": "node scripts/teclado-check.mjs",
     "test": "vitest run",
-    "typecheck": "tsc -b --noEmit",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
-    "teclado-check": "node scripts/teclado-check.mjs",
-    "format-check": "node scripts/format-check.mjs"
+    "typecheck": "tsc -b --noEmit"
   },
   "version": "1.0.0"
 }

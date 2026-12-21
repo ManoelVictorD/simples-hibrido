@@ -12,7 +12,7 @@ log do lote. N/A só por superfície inexistente, com motivo.
 | ESP-05 | Back-end/API | N/A | Sem servidor nem API — superfície inexistente |
 | ESP-06 | Dados/BI | PASSA | Centavos/bp inteiros, cenários e ponto de virada analítico |
 | ESP-07 | Mobile | N/A | Produto desktop; demo responsiva conferida nos viewports |
-| ESP-08 | Desktop | PASSA | Electron sandbox, IPC validado, pacote AppImage/deb com fumaça no CI |
+| ESP-08 | Desktop | PASSA com abertos nomeados | Permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses no empacotamento e atualização por Releases do GitHub aplicados em 2026-12-21; assinatura de código, matriz Windows/macOS e protocolo próprio seguem abertos nomeados em `docs/DESKTOP.md` |
 | ESP-09 | IoT/embarcados | N/A | Sem hardware — superfície inexistente |
 | ESP-10 | Cloud/DevOps/SRE | PASSA | Pages workflow, uptime, ZAP, CI completo por SHA + lock |
 | ESP-11 | Segurança ofensiva | PASSA | Teste adversário de importação/IPC (`docs/TESTE-ADVERSARIO.md`) |
@@ -42,3 +42,21 @@ scanning + push protection, code scanning, branch protection
 anti-force/delete, topics/homepage/descrição coerentes.
 Cofre AES-GCM do estado local web (ESP-13); budget de load 20000→8000ms (ESP-15).
 N/A só por superfície inexistente, registrado no relatório do grupo 3.
+
+## Passada ESP-08 em 2026-12-21 (frente D, especialistas ESP-08 a ESP-14)
+
+Aplicado no commit desta passada, que é o novo HEAD ao publicar:
+permissão de plataforma negada por padrão com nenhuma permissão
+necessária nomeada; validação do remetente de todo canal IPC
+(quadro principal, URL própria exata, janela principal, argumento
+por esquema) com teste automatizado chamando o canal de origem
+estranha, de quadro embutido e com argumento fora do esquema;
+fuses do Electron no empacotamento pelo electron-builder;
+atualização pelo electron-updater nas Releases do GitHub, com o
+workflow de release publicando AppImage, deb, latest-linux.yml e
+SBOM. Segue aberto nomeado, sem fingir: assinatura de código (não
+há certificado; no Linux o AppImage confere o sha512 do
+latest-linux.yml por HTTPS e o deb é manual), alvo e matriz
+Windows/macOS no CI e migração da interface de file:// para
+protocolo próprio para desligar o fuse de privilégios extras do
+file://. Detalhe e prova em `docs/DESKTOP.md`.

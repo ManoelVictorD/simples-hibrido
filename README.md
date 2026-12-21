@@ -9,8 +9,8 @@ com o regime regular usando o faturamento e a carteira B2B/B2C reais.
 O crédito que o cliente B2B aproveita no regime regular, que muda a
 conta, não entra na decisão.
 
-O **Simples Híbrido** é um aplicativo desktop **100% local** (nada sai
-da máquina) que faz essa comparação com os seus números:
+O **Simples Híbrido** é um aplicativo desktop local (os seus números
+não saem da máquina) que faz essa comparação com os seus números:
 
 - **Faturamento por tipo de cliente**: receita prevista mês a mês,
   separada em B2B e B2C, digitada ou importada em CSV (`mes;b2b;b2c`).
@@ -76,9 +76,10 @@ Detalhes em `docs/MATRIZ-TESTES.md`, `docs/DESIGN.md`,
 
 ## Privacidade e segurança
 
-Faturamento e carteira de clientes nunca saem da máquina: o app não
-faz requisição de rede alguma, o estado fica num JSON local com
-permissão 0600 validado por schema no processo principal, e a demo web
+Faturamento e carteira de clientes nunca saem da máquina: a única
+requisição de rede do app empacotado é a checagem de atualização nas
+Releases do GitHub, sem dado do estado, e o estado fica num JSON
+local com permissão 0600 validado por schema no processo principal, e a demo web
 tem CSP estrita. Importações (CSV/JSON) são validadas e limitadas;
 nenhum HTML de usuário é injetado (`innerHTML` proibido por guarda de
 teste). Veja `SECURITY.md` para reportar vulnerabilidades.
