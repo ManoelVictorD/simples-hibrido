@@ -203,7 +203,7 @@ export default function App() {
                 {(['I', 'II', 'III', 'IV', 'V'] as Anexo[]).map((a) => <option key={a} value={a}>Anexo {a}</option>)}
               </select>
             </div>
-            <CampoReais key={estado.rbt12Centavos} id="rbt12" rotulo="Receita bruta 12 meses (R$)" centavos={estado.rbt12Centavos}
+            <CampoReais key={'rbt12-' + estado.rbt12Centavos} id="rbt12" rotulo="Receita bruta 12 meses (R$)" centavos={estado.rbt12Centavos}
               aoMudar={(v) => setEstado((s) => ({ ...s, rbt12Centavos: v }))} />
           </div>
           <h3>Receita prevista por mês e tipo de cliente</h3>
@@ -325,21 +325,21 @@ export default function App() {
 
         <section className="cartao" aria-labelledby="titulo-parametros">
           <h2 id="titulo-parametros">Parâmetros com fonte e data</h2>
-          <CampoPercentual key={estado.parametros.dasEfetivaBp} id="das-efetiva" rotulo="Alíquota efetiva do DAS (0 = pelo anexo)" bp={estado.parametros.dasEfetivaBp}
+          <CampoPercentual key={'dasEfetivaBp-' + estado.parametros.dasEfetivaBp} id="das-efetiva" rotulo="Alíquota efetiva do DAS (0 = pelo anexo)" bp={estado.parametros.dasEfetivaBp}
             aoMudar={(v) => mudarParam('dasEfetivaBp', v)} />
           <div className="dupla">
-            <CampoPercentual key={estado.parametros.ibsBp} id="ibs" rotulo="IBS" bp={estado.parametros.ibsBp} aoMudar={(v) => mudarParam('ibsBp', v)} />
-            <CampoPercentual key={estado.parametros.cbsBp} id="cbs" rotulo="CBS" bp={estado.parametros.cbsBp} aoMudar={(v) => mudarParam('cbsBp', v)} />
+            <CampoPercentual key={'ibsBp-' + estado.parametros.ibsBp} id="ibs" rotulo="IBS" bp={estado.parametros.ibsBp} aoMudar={(v) => mudarParam('ibsBp', v)} />
+            <CampoPercentual key={'cbsBp-' + estado.parametros.cbsBp} id="cbs" rotulo="CBS" bp={estado.parametros.cbsBp} aoMudar={(v) => mudarParam('cbsBp', v)} />
           </div>
-          <CampoPercentual key={estado.parametros.reparticaoIbsCbsBp} id="reparticao" rotulo="Parcela IBS/CBS dentro do DAS" bp={estado.parametros.reparticaoIbsCbsBp}
+          <CampoPercentual key={'reparticaoIbsCbsBp-' + estado.parametros.reparticaoIbsCbsBp} id="reparticao" rotulo="Parcela IBS/CBS dentro do DAS" bp={estado.parametros.reparticaoIbsCbsBp}
             aoMudar={(v) => mudarParam('reparticaoIbsCbsBp', v)} ajuda="Percentual da alíquota efetiva que corresponde a IBS+CBS na repartição do DAS." />
           <div className="dupla">
-            <CampoPercentual key={estado.parametros.comprasBp} id="compras" rotulo="Compras com crédito / receita" bp={estado.parametros.comprasBp}
+            <CampoPercentual key={'comprasBp-' + estado.parametros.comprasBp} id="compras" rotulo="Compras com crédito / receita" bp={estado.parametros.comprasBp}
               aoMudar={(v) => mudarParam('comprasBp', v)} />
-            <CampoPercentual key={estado.parametros.aproveitamentoClienteBp} id="aproveitamento" rotulo="Aproveitamento do cliente B2B" bp={estado.parametros.aproveitamentoClienteBp}
+            <CampoPercentual key={'aproveitamentoClienteBp-' + estado.parametros.aproveitamentoClienteBp} id="aproveitamento" rotulo="Aproveitamento do cliente B2B" bp={estado.parametros.aproveitamentoClienteBp}
               aoMudar={(v) => mudarParam('aproveitamentoClienteBp', v)} />
           </div>
-          <CampoPercentual key={estado.parametros.valorCreditoBp} id="valor-credito" rotulo="Valor do crédito extra para a empresa" bp={estado.parametros.valorCreditoBp}
+          <CampoPercentual key={'valorCreditoBp-' + estado.parametros.valorCreditoBp} id="valor-credito" rotulo="Valor do crédito extra para a empresa" bp={estado.parametros.valorCreditoBp}
             aoMudar={(v) => mudarParam('valorCreditoBp', v)}
             ajuda="Quanto do crédito extra vira preço, retenção ou desconto que a empresa captura." />
           <div className="campo">
