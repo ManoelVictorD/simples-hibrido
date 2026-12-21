@@ -6,10 +6,10 @@
 // checagem de atualização nas Releases do GitHub (verificarAtualizacoes).
 import { app, BrowserWindow, crashReporter, ipcMain, session, shell } from 'electron';
 import { autoUpdater } from 'electron-updater';
+import { instalarProtocoloApp, registrarEsquemaApp, URL_APP } from './protocolo';
 import { closeSync, constants, copyFileSync, fstatSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import {
   canalProtegido, esquemaDeUmArgumento, esquemaSemArgumentos,
   permissaoConcedida, urlSemFragmento,
@@ -61,7 +61,7 @@ const PERMISSOES_NECESSARIAS: readonly string[] = [];
 let janelaPrincipal: BrowserWindow | null = null;
 
 function urlPropria(): string {
-  return pathToFileURL(join(__dirname, '..', '..', 'dist', 'index.html')).href;
+  return URL_APP;
 }
 
 function senderEsperado(): unknown {
@@ -133,7 +133,7 @@ function criarJanela(): void {
     }
     return { action: 'deny' };
   });
-  void janela.loadFile(join(__dirname, '..', '..', 'dist', 'index.html'));
+  void janela.loadURL(URL_APP);
 }
 
 // Instância única (ESP-08): duas instâncias disputando o mesmo JSON de
@@ -147,7 +147,10 @@ if (!app.requestSingleInstanceLock()) {
   });
 }
 
+registrarEsquemaApp();
+
 app.whenReady().then(() => {
+  instalarProtocoloApp();
   registrarPermissoesNegadasPorPadrao();
   session.defaultSession.webRequest.onHeadersReceived((detalhes, callback) => {
     callback({
