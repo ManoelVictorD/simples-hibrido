@@ -1,5 +1,15 @@
 # Changelog — Simples Híbrido
 
+## Não lançado
+
+- Correção da fumaça macOS do CI (2026-12-21): o app empacotado
+  fechava sozinho na abertura (`Trace/BPT trap: 5`) com
+  `productName` acentuado; o nome de empacotamento passou a
+  ASCII e o nome acentuado segue como nome de exibição
+  (`CFBundleDisplayName`, atalho/desinstalador, DMG, janela).
+  A fumaça macOS ganhou diagnóstico de entitlements e de
+  relatório de crash, sem afrouxar nenhuma checagem.
+
 ## 1.0.0 — 2026-12-18
 
 Nascimento completo (lote GitHub de 18/12/2026, aprovado em 16/12/2026):

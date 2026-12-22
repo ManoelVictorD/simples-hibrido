@@ -147,13 +147,21 @@ jobs:
         run: |
           APP=$(ls -d release/mac*/*.app | head -n 1)
           codesign --verify --verbose=2 "$APP"
+          codesign -dvvv "$APP" 2>&1 | head -n 20 || true
+          codesign -d --entitlements - "$APP" 2>/dev/null | head -n 40 || true
           BIN="$APP/Contents/MacOS/$(basename "$APP" .app)"
           FW="$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework"
           node scripts/verificar-fuses.mjs "$FW"
-          ELECTRON_DISABLE_SANDBOX=1 "$BIN" --disable-gpu > /tmp/smoke.log 2>&1 &
+          ELECTRON_DISABLE_SANDBOX=1 ELECTRON_ENABLE_LOGGING=1 "$BIN" --disable-gpu > /tmp/smoke.log 2>&1 &
           PID=$!
           sleep 20
-          if ! kill -0 "$PID" 2>/dev/null; then echo "app fechou sozinho na fumaca:"; cat /tmp/smoke.log; exit 1; fi
+          if ! kill -0 "$PID" 2>/dev/null; then
+            echo "app fechou sozinho na fumaca:"
+            cat /tmp/smoke.log
+            echo "relatorios de crash recentes:"
+            find "$HOME/Library/Logs/DiagnosticReports" -name '*.ips' -mmin -10 -exec sh -c 'echo "== $1"; head -n 80 "$1"' _ {} \; 2>/dev/null || true
+            exit 1
+          fi
           kill "$PID" || true
           if grep -q "A JavaScript error occurred" /tmp/smoke.log; then echo "ERRO no processo main:"; cat /tmp/smoke.log; exit 1; fi
           echo "App macOS (ad-hoc) abriu e permaneceu aberto na fumaca."

@@ -54,6 +54,17 @@ pago está nomeado no fim, com a fonte, sem fingimento.
   o bundle tem assinatura íntegra verificável, mas sem Team ID da
   Apple, então o Gatekeeper ainda pede confirmação manual na
   primeira abertura de um download.
+- **Nome do bundle ASCII, exibição acentuada** (correção de
+  2026-12-21): com `productName` acentuado, o app empacotado
+  morria na abertura no macOS (fumaça do CI: `Trace/BPT trap: 5`,
+  log vazio, assinatura e fuses válidos); os apps irmãos com
+  `productName` ASCII e a mesma configuração abriam. O
+  `productName` de empacotamento é ASCII (bundle, executável,
+  pasta de dados e chaveiro) e o nome acentuado continua sendo
+  o de exibição: `CFBundleDisplayName` no macOS, atalho e
+  desinstalador no Windows, título do DMG, `desktopName` no
+  Linux e título da janela. A fumaça macOS do CI registra
+  entitlements e relatório de crash se o app fechar sozinho.
 - **safeStorage: N/A justificado**: o estado é o dado do próprio
   usuário em JSON 0600 na pasta de dados, sem segredo, senha ou
   token para guardar; cifrar com chave do chaveiro impediria a

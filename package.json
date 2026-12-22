@@ -32,7 +32,7 @@
         "deb"
       ]
     },
-    "productName": "Simples H\u00edbrido",
+    "productName": "Simples Hibrido",
     "publish": {
       "provider": "github",
       "owner": "ManoelVictorD",
@@ -53,6 +53,8 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Simples H\u00edbrido",
+      "uninstallDisplayName": "Simples H\u00edbrido ${version}",
       "artifactName": "${name}-${version}-setup.${ext}"
     },
     "portable": {
@@ -70,9 +72,13 @@
       "notarize": false,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "CFBundleDisplayName": "Simples H\u00edbrido"
+      },
       "artifactName": "${name}-${version}-${arch}.${ext}"
     },
     "dmg": {
+      "title": "Simples H\u00edbrido ${version}",
       "artifactName": "${name}-${version}-${arch}.${ext}"
     }
   },
