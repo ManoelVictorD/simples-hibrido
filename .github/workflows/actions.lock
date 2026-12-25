@@ -66,6 +66,8 @@ workflows:
         - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
         - 'anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56'
         - 'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab'
+    '.github/workflows/links-integros.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
 dependencies:
     'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab':
         ref: 'v4.1.4'
