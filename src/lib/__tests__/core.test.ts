@@ -280,7 +280,7 @@ describe('valores exatos (mutação 21/12: fronteiras e objeto inteiro)', () => 
     expect(e.parametros).toEqual({
       dasEfetivaBp: 0, reparticaoIbsCbsBp: 3300, ibsBp: 1770, cbsBp: 880,
       comprasBp: 3500, aproveitamentoClienteBp: 9000, valorCreditoBp: 5000,
-      fonte: 'Parâmetros ilustrativos de nascimento — substitua pelas alíquotas oficiais vigentes (LC 214/2025, Res. CGSN 194/2026) com o contador',
+      fonte: 'Parâmetros ilustrativos de nascimento, substitua pelas alíquotas oficiais vigentes (LC 214/2025, Res. CGSN 194/2026) com o contador',
       atualizadoEm: '2026-12-18', validade: '2027-01-31',
     });
     expect(checklistPadrao().map((i) => i.id)).toEqual(
@@ -337,9 +337,9 @@ describe('valores exatos (mutação 21/12: fronteiras e objeto inteiro)', () => 
   it('relatório inteiro, linha a linha', () => {
     const e = estadoExemplo();
     expect(relatorioTexto(e, simular(e)).split('\n')).toEqual([
-      'SIMPLES HÍBRIDO — relatório de simulação (educativo, não substitui contador)',
+      'SIMPLES HÍBRIDO, relatório de simulação (educativo, não substitui contador)',
       'Empresa: Empresa exemplo (fictícia) · Anexo III · RBT12 R$ 1.500.000,00',
-      'Parâmetros: Parâmetros ilustrativos de nascimento — substitua pelas alíquotas oficiais vigentes (LC 214/2025, Res. CGSN 194/2026) com o contador · atualizados em 2026-12-18 · validade 2027-01-31',
+      'Parâmetros: Parâmetros ilustrativos de nascimento, substitua pelas alíquotas oficiais vigentes (LC 214/2025, Res. CGSN 194/2026) com o contador · atualizados em 2026-12-18 · validade 2027-01-31',
       'Receita do semestre: R$ 771.000,00 (B2B R$ 540.000,00 · B2C R$ 231.000,00)',
       'DAS (IBS/CBS dentro): R$ 105.010,20 à alíquota efetiva de 13,62%',
       'Híbrido: DAS sem IBS/CBS R$ 70.356,83 + IBS/CBS líquido R$ 132.804,75 = R$ 203.161,58',
@@ -347,7 +347,7 @@ describe('valores exatos (mutação 21/12: fronteiras e objeto inteiro)', () => 
       'Crédito extra ao cliente B2B: R$ 104.519,16 (valor estimado para a empresa: R$ 52.259,58)',
       'Diferença líquida: R$ 45.891,80 → manter IBS/CBS no DAS nestes parâmetros',
       'Ponto de virada: sem virada entre 0% e 100% de B2B · alíquota combinada de virada: 8,72%',
-      'Prazo do cancelamento da opção: 20/12/2026 (irretratável para o período — Res. CGSN 194/2026).',
+      'Prazo do cancelamento da opção: 20/12/2026 (irretratável para o período, Res. CGSN 194/2026).',
     ]);
     const semNome = { ...estadoVazio() };
     expect(relatorioTexto(semNome, simular(semNome))).toContain('Empresa: (sem nome)');
