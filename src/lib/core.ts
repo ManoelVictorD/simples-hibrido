@@ -259,7 +259,7 @@ export function estadoExemplo(): Estado {
       comprasBp: 3_500,
       aproveitamentoClienteBp: 9_000,
       valorCreditoBp: 5_000,
-      fonte: 'Parâmetros ilustrativos de nascimento — substitua pelas alíquotas oficiais vigentes (LC 214/2025, Res. CGSN 194/2026) com o contador',
+      fonte: 'Parâmetros ilustrativos de nascimento, substitua pelas alíquotas oficiais vigentes (LC 214/2025, Res. CGSN 194/2026) com o contador',
       atualizadoEm: '2026-12-18',
       validade: '2027-01-31',
     },
@@ -321,7 +321,7 @@ export function formatarBp(bp: number): string {
 
 export function relatorioTexto(estado: Estado, r: Resultado): string {
   const linhas = [
-    'SIMPLES HÍBRIDO — relatório de simulação (educativo, não substitui contador)',
+    'SIMPLES HÍBRIDO, relatório de simulação (educativo, não substitui contador)',
     `Empresa: ${estado.empresa || '(sem nome)'} · Anexo ${estado.anexo} · RBT12 ${formatarReais(estado.rbt12Centavos)}`,
     `Parâmetros: ${estado.parametros.fonte} · atualizados em ${estado.parametros.atualizadoEm} · validade ${estado.parametros.validade}`,
     `Receita do semestre: ${formatarReais(r.receitaCentavos)} (B2B ${formatarReais(r.b2bCentavos)} · B2C ${formatarReais(r.b2cCentavos)})`,
@@ -330,8 +330,8 @@ export function relatorioTexto(estado: Estado, r: Resultado): string {
     `Diferença de caixa (híbrido − DAS): ${formatarReais(r.diferencaCaixaCentavos)}`,
     `Crédito extra ao cliente B2B: ${formatarReais(r.creditoExtraClienteCentavos)} (valor estimado para a empresa: ${formatarReais(r.valorCreditoExtraCentavos)})`,
     `Diferença líquida: ${formatarReais(r.diferencaLiquidaCentavos)} → ${r.veredito === 'hibrido' ? 'híbrido vantajoso nestes parâmetros' : r.veredito === 'das' ? 'manter IBS/CBS no DAS nestes parâmetros' : 'empate'}`,
-    `Ponto de virada: ${r.pontoViradaB2bBp === null ? 'sem virada entre 0% e 100% de B2B' : `${formatarBp(r.pontoViradaB2bBp)} de B2B`} · alíquota combinada de virada: ${r.pontoViradaAliquotaBp === null ? '—' : formatarBp(r.pontoViradaAliquotaBp)}`,
-    'Prazo do cancelamento da opção: 20/12/2026 (irretratável para o período — Res. CGSN 194/2026).',
+    `Ponto de virada: ${r.pontoViradaB2bBp === null ? 'sem virada entre 0% e 100% de B2B' : `${formatarBp(r.pontoViradaB2bBp)} de B2B`} · alíquota combinada de virada: ${r.pontoViradaAliquotaBp === null ? '-' : formatarBp(r.pontoViradaAliquotaBp)}`,
+    'Prazo do cancelamento da opção: 20/12/2026 (irretratável para o período, Res. CGSN 194/2026).',
   ];
   return linhas.join('\n');
 }

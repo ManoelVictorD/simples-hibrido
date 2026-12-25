@@ -167,7 +167,7 @@ export default function App() {
           <h1>Simples <span className="hibrido">Híbrido</span></h1>
           <p>
             DAS × regime regular de IBS/CBS no 1º semestre de 2027, com o faturamento
-            e a carteira B2B/B2C da sua empresa — incluindo o crédito que o cliente
+            e a carteira B2B/B2C da sua empresa, incluindo o crédito que o cliente
             B2B aproveita. Tudo local: nenhum número sai desta máquina.
           </p>
         </div>
@@ -179,10 +179,10 @@ export default function App() {
 
       {!carregado ? <EsqueletoCarregando /> : (<>
       <div className={vencido ? 'aviso vencido' : 'aviso'} role="note">
-        Simulação educativa com parâmetros editáveis — não substitui contador nem a
+        Simulação educativa com parâmetros editáveis, não substitui contador nem a
         legislação vigente. Fonte dos parâmetros: {estado.parametros.fonte} ·
         atualizados em {estado.parametros.atualizadoEm} · validade {estado.parametros.validade}
-        {vencido ? ' — PARÂMETROS VENCIDOS: atualize antes de decidir.' : '.'}
+        {vencido ? ', PARÂMETROS VENCIDOS: atualize antes de decidir.' : '.'}
       </div>
       {mensagem ? <p className="sucesso" role="status">{mensagem}</p> : null}
       {erro ? <p className="erro" role="alert">{erro}</p> : null}
@@ -239,7 +239,7 @@ export default function App() {
             <button type="button" className="secundario" onClick={() => { setEstado(estadoVazio()); setMensagem('Folha em branco: digite os números da empresa.'); }}>Começar do zero</button>
           </div>
           {resultado.receitaCentavos === 0 ? (
-            <p className="vazio">Nenhuma receita digitada ainda — preencha os meses ou importe o CSV para ver a decisão.</p>
+            <p className="vazio">Nenhuma receita digitada ainda, preencha os meses ou importe o CSV para ver a decisão.</p>
           ) : null}
         </section>
 
@@ -396,7 +396,7 @@ export default function App() {
 
       <footer className="rodape">
         <p>
-          Simples Híbrido — aplicativo desktop local e gratuito, com demo web do mesmo núcleo.
+          Simples Híbrido, aplicativo desktop local e gratuito, com demo web do mesmo núcleo.
           Não acessa o Portal do Simples Nacional, não protocola cancelamento e não envia
           dado algum: a decisão e o protocolo são seus, com o contador. Código aberto (MIT).
         </p>
