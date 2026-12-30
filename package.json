@@ -126,7 +126,7 @@
   "name": "simples-hibrido",
   "overrides": {
     "glob": "^14.0.6",
-    "minimatch": "^11.0.8",
+    "minimatch": "^11.0.31",
     "qs": "^6.16.1",
     "tar": "^8.2.3",
     "tinypool": "2.2.0",
