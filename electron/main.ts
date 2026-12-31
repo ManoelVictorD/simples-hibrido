@@ -123,6 +123,15 @@ function criarJanela(): void {
       webSecurity: true, allowRunningInsecureContent: false,
     },
   });
+  // Proteção de conteúdo contra captura de tela (ESP-08, A200): a
+  // janela exibe faturamento e carteira da empresa, então a captura
+  // por outro aplicativo é bloqueada onde o sistema permite, e o
+  // estado é conferido logo após ligar. Limite por sistema
+  // declarado em docs/DESKTOP.md, sem promessa de bloqueio absoluto.
+  janela.setContentProtection(true);
+  if (!janela.isContentProtected()) {
+    console.error('Proteção de conteúdo da janela não confirmada pelo sistema.');
+  }
   // A janela criada é a principal: só o webContents dela chama IPC.
   janelaPrincipal = janela;
   janela.on('closed', () => { if (janelaPrincipal === janela) janelaPrincipal = null; });

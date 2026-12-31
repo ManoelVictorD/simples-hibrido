@@ -77,3 +77,17 @@ keyless verificada, SBOM por SO e proveniência, macOS com
 assinatura ad-hoc. O que resta é só o impossível sem pagar,
 nomeado com fonte em `docs/DESKTOP.md`: Authenticode e
 notarização. Sem prazo escondido e sem PARCIAL disfarçado.
+
+## Passada de especialistas de 31/12/2026: aplicativo desktop de simulação tributária
+
+Base relida antes do push: HEAD `2da9d628f107d70e137616bdd95ed51611d0761e`. Práticas da baseline A200 (estudo de 30/12/2026), uma por disciplina ESP-08 a ESP-14. Veredito por prática com cadeia referência, decisão e evidência; N/A só por superfície inexistente nomeada e buscada neste repositório.
+
+| Prática | Veredito | Referência, decisão e evidência |
+|---|---|---|
+| ESP-08 Desktop | PASSA | Documentação oficial do Electron, setContentProtection: a única janela, que exibe faturamento e carteira da empresa, liga a proteção contra captura no processo principal e confere isContentProtected, com título sem número da empresa e limite por sistema declarado em docs/DESKTOP.md. Prova em tests/esp-2026-12-31.test.ts. |
+| ESP-09 IoT/embarcado | N/A | firmware, ESP32 e MQTT buscados no fonte e no Electron: nenhum aparelho, a única rede é a consulta de atualização às Releases do GitHub. |
+| ESP-10 Cloud/DevOps/SRE | N/A | Google SRE Book: aplicativo local e demonstração estática, 0 processos próprios servindo pedido; decisão com gatilho em docs/SLO.md. |
+| ESP-11 Segurança ofensiva | N/A | OWASP WSTG-IDNT-04: sem cadastro, conta ou recuperação; a senha do cofre é local e de um único dono, sem rota que responda sobre identificador de pessoa. |
+| ESP-12 Defensiva/AppSec | PASSA | NIST SSDF PW.5.1: padrão TypeScript e Electron versionado em docs/CODIFICACAO-SEGURA.md, cobrado por ESLint, tsc, format-check e verificação de fuses. Correção real: override de ws em ^8.23.4, conforme A203, pois a cópia instalada era 8.23.2. |
+| ESP-13 Privacidade/LGPD | PASSA | LGPD artigo 39: empresa cliente controladora e contador operador, instrução por operação em docs/INSTRUCOES-CONTROLADOR.md, sem finalidade própria e com recusa de instrução ilícita. |
+| ESP-14 QA | PASSA | NASA NPR 7150.2D, MC/DC de remetenteConfiavel: caso base e três recusas de uma condição só no teste novo, 3 de 3 condições independentes. |

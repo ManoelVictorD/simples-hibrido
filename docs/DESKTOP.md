@@ -90,3 +90,17 @@ pago está nomeado no fim, com a fonte, sem fingimento.
   https://developer.apple.com/programs/enroll/ ), para emitir o
   certificado Developer ID e notarizar. Sem isso não há
   notarização; vale a assinatura ad-hoc descrita acima.
+
+## Proteção de conteúdo contra captura: 31/12/2026 (ESP-08)
+
+A janela principal exibe faturamento e carteira B2B e B2C da
+empresa, dado sensível de negócio. O processo principal liga
+`setContentProtection(true)` ao criar a janela e confere
+`isContentProtected()` em seguida, conforme a documentação oficial
+do Electron. Limite declarado, sem promessa de bloqueio absoluto:
+no macOS, ferramenta nova de captura pode ainda enxergar a janela;
+no Windows antigo, a janela pode aparecer preta na captura em vez
+de sumir; foto da tela com outro aparelho nunca é bloqueada por
+software. Por isso o título da janela é só o nome do aplicativo,
+sem número da empresa, e nenhuma notificação carrega valor da
+simulação.

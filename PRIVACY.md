@@ -18,3 +18,13 @@
   A requisição leva o endereço IP e a versão do app ao GitHub, sem
   nenhum dado do estado local, que nunca sai da máquina. A demo web
   não faz essa consulta.
+
+## Operador segundo instruções do controlador: 31/12/2026
+
+Com números de cliente, a empresa é controladora e o contador é
+operador nos termos do artigo 39 da LGPD. A instrução por operação
+está em `docs/INSTRUCOES-CONTROLADOR.md`. A janela principal do
+aplicativo desktop exibe faturamento e carteira com proteção de
+conteúdo contra captura de tela ligada no processo principal; o
+limite de cada sistema fica declarado em `docs/DESKTOP.md`, sem
+promessa de bloqueio absoluto.
