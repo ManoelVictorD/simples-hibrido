@@ -91,3 +91,15 @@ Base relida antes do push: HEAD `2da9d628f107d70e137616bdd95ed51611d0761e`. Prá
 | ESP-12 Defensiva/AppSec | PASSA | NIST SSDF PW.5.1: padrão TypeScript e Electron versionado em docs/CODIFICACAO-SEGURA.md, cobrado por ESLint, tsc, format-check e verificação de fuses. Correção real: override de ws em ^8.23.4, conforme A203, pois a cópia instalada era 8.23.2. |
 | ESP-13 Privacidade/LGPD | PASSA | LGPD artigo 39: empresa cliente controladora e contador operador, instrução por operação em docs/INSTRUCOES-CONTROLADOR.md, sem finalidade própria e com recusa de instrução ilícita. |
 | ESP-14 QA | PASSA | NASA NPR 7150.2D, MC/DC de remetenteConfiavel: caso base e três recusas de uma condição só no teste novo, 3 de 3 condições independentes. |
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Interface sem imagem de conteudo na pagina; o PNG do repositorio e icone do aplicativo desktop e as demais imagens sao baseline visual. Favicon SVG nao pede srcset. |
+| ESP-16 titulo da pagina | PASSA | Titulo unico nomeia a comparacao DAS contra regime regular; preencher numeros da empresa nao troca de vista e nenhum faturamento entra no titulo. |
+| ESP-17 excecao nao ignorada | PASSA | Arquivo ilegivel do check-links justificado no lugar; capturas do cofre e do estado ja devolviam desfecho nomeado ou carregavam comentario. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo so com ferramentas locais e BASE_URL do k6, registrando que numero da empresa nunca vai para arquivo de ambiente; protecao de .env ja existia. |
+| ESP-19 dependency review | PASSA | Dependency review restrita a pull_request, fail-on-severity high, SHA completo conferido no ci.yml. |
+| ESP-20 alerta acionavel | PASSA | Regra de chamado ligada a comparacao errada registrada no docs/SLO.md. |
+| ESP-21 esquema de modelo | N/A | Comparacao tributaria por formula deterministica sobre os numeros informados; busca sem treino, inferencia, embedding ou biblioteca de modelo. |

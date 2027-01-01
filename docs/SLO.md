@@ -17,3 +17,7 @@ fora nem métrica interna de processo, o monitoramento caixa-preta
 combinado ao caixa-branca não tem superfície. Gatilho nomeado: se
 nascer serviço hospedado de simulação, entram sonda externa,
 métrica interna e regra de chamado antes da estreia.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+O chamado nasce quando a comparacao entre DAS e regime regular sai errada para numero real da empresa ou o aplicativo nao abre na maquina do contador, existe gesto possivel agora (voltar a versao anterior ou corrigir a formula) e a decisao tributaria esta sendo tomada com o numero errado. Duvida de uso e diferenca de arredondamento explicada viram registro, sem chamado.
