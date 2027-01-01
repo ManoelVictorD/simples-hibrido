@@ -47,7 +47,10 @@ describe('simulação DAS × híbrido', () => {
 
   it('crédito do cliente B2B é maior no híbrido com alíquota cheia', () => {
     expect(r.creditoClienteHibridoCentavos).toBeGreaterThan(r.creditoClienteDasCentavos);
-    expect(r.creditoExtraClienteCentavos).toBe(r.creditoClienteHibridoCentavos - r.creditoClienteDasCentavos);
+    // Extra com arredondamento único: difere da subtração das parcelas
+    // exibidas em no máximo 1 centavo (ver core.ts).
+    expect(Math.abs(r.creditoExtraClienteCentavos
+      - (r.creditoClienteHibridoCentavos - r.creditoClienteDasCentavos))).toBeLessThanOrEqual(1);
   });
 
   it('veredito coerente com o sinal da diferença líquida', () => {

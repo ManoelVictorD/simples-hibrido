@@ -141,7 +141,14 @@ export function simular(estado: Estado): Resultado {
 
   const creditoClienteDas = aplicarBp(aplicarBp(b2b, dasBp), p.reparticaoIbsCbsBp);
   const creditoClienteHibrido = aplicarBp(aplicarBp(b2b, combinadaBp), p.aproveitamentoClienteBp);
-  const creditoExtra = creditoClienteHibrido - creditoClienteDas;
+  // Arredondamento único sobre a fração exata: subtrair dois valores já
+  // arredondados em duas etapas fazia o crédito extra cair 1 centavo ao
+  // aumentar o B2B (contraexemplo do fuzz: B2B 265239340 -> 265239343).
+  // Os componentes exibidos seguem arredondados por parcela, então o extra
+  // pode diferir da subtração deles em no máximo 1 centavo.
+  const creditoExtra = Math.round(
+    (b2b * (combinadaBp * p.aproveitamentoClienteBp - dasBp * p.reparticaoIbsCbsBp)) / 100_000_000,
+  );
   const valorCreditoExtra = aplicarBp(Math.max(0, creditoExtra), p.valorCreditoBp);
   const diferencaLiquida = diferencaCaixa - valorCreditoExtra;
 

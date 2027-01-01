@@ -44,6 +44,15 @@ describe('propriedades (fuzz)', () => {
     }), { numRuns: 100 });
   });
 
+  it('regressão: B2B 265239340 + 3 centavos não reduz o crédito extra', () => {
+    const base = estadoExemplo();
+    const mk = (v: number): Estado => ({
+      ...base, meses: [{ mes: '2027-01', b2bCentavos: v, b2cCentavos: 10_000_000 }],
+    });
+    expect(simular(mk(265_239_343)).creditoExtraClienteCentavos)
+      .toBeGreaterThanOrEqual(simular(mk(265_239_340)).creditoExtraClienteCentavos);
+  });
+
   it('CSV e JSON arbitrários nunca lançam exceção', () => {
     fc.assert(fc.property(fc.string({ maxLength: 2000 }), (texto) => {
       expect(() => importarCsv(texto)).not.toThrow();
